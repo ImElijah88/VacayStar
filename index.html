@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VacayStar Booking Calculator</title>
+
+    <style>
+      /* Dark Theme and Gradient Background */
+      body {
+        font-family: Arial, sans-serif;
+        /* Gradient for Animation (larger size needed for movement) */
+        background: linear-gradient(
+          135deg,
+          #1c1c56 0%,
+          #4040ae 40%,
+          #7575ca 100%
+        );
+        background-size: 400% 400%; /* Make the background larger than the viewport */
+        animation: gradientFlow 15s ease infinite; /* Apply the movement animation */
+
+        color: #e0e0e0;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Keyframes for the gradient flow animation */
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Glassmorphism Calculator Container */
+      .calculator-container {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 40px;
+        max-width: 500px;
+        width: 90%;
+        text-align: left;
+      }
+
+      /* Input/Button Styling */
+      label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #444;
+        background: #252540;
+        color: #e0e0e0;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+
+      button {
+        background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 25px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+      }
+
+      button:hover {
+        box-shadow: 0 7px 20px rgba(108, 92, 231, 0.6);
+        transform: translateY(-2px);
+      }
+
+      /* Output Styling */
+      .subtotal-area {
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 20px;
+        border-top: 1px solid #3d3d5c;
+      }
+
+      #subtotalOutput {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #ffda79;
+        display: block;
+        margin-top: 10px;
+      }
+
+      .clearfix::after {
+        content: "";
+        clear: both;
+        display: table;
+      }
+
+      h1 {
+        color: #8c7ae6;
+        border-bottom: 2px solid #3d3d5c;
+        padding-bottom: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator-container">
+      <h1>Booking Subtotal Tool</h1>
+
+      <p>Property selected: Imperial Lodge (£350/day)</p>
+
+      <div style="padding: 15px 0">
+        <!-- Customer Details -->
+        <label for="customerName">Customer Name:</label>
+        <input type="text" id="customerName" placeholder="John Smith" />
+
+        <label for="contactNumber">Contact Number:</label>
+        <input type="text" id="contactNumber" placeholder="01234 567890" />
+
+        <br />
+
+        <!-- Days Input (Crucial for Calculation) -->
+        <label for="daysInput">Number of Days Staying:</label>
+        <input type="number" id="daysInput" min="1" value="1" />
+        <br />
+
+        <div class="clearfix" style="text-align: center">
+          <button onclick="calculateSubtotal()">Calculate Subtotal</button>
+        </div>
+
+        <!-- Output Area -->
+        <div class="subtotal-area">
+          <p>Calculated Subtotal:</p>
+          <span id="subtotalOutput">£0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Link to the external JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
